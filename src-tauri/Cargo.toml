@@ -57,3 +57,8 @@ objc2-foundation = { version = "0.3", features = [
 # as dependencies of objc2-foundation; these lines only make them directly usable.
 block2 = "0.6"
 objc2-core-foundation = { version = "0.3", features = ["CFDictionary", "CFNumber"] }
+
+# Dev builds: no debuginfo for third-party crates, which was most of the multi-GB
+# target/debug. Workspace members (quay, quay-hook) keep full debuginfo.
+[profile.dev.package."*"]
+debug = false
